@@ -144,9 +144,9 @@ function WorksSection() {
       <Reveal>
         <SectionHeading>{t.heading}</SectionHeading>
       </Reveal>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-6 md:gap-8 max-w-6xl mx-auto">
         {projects.map((project, index) => (
-          <Reveal key={project.title} delay={index * 90} className="h-full">
+          <Reveal key={project.title} delay={index * 90}>
             <ProjectCard project={project} index={index} />
           </Reveal>
         ))}

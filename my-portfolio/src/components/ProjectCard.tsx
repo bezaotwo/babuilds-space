@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Project } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
@@ -46,12 +47,14 @@ export function ProjectCard({
 }: ProjectCardProps) {
   const { lang } = useLanguage();
   const tWorks = translations[lang].works;
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const title = propTitle || project?.title || '';
   const desc = propDesc || project?.desc || '';
   const date = propDate || project?.date;
   const image2 = propImage2 || project?.image2;
   const url = propUrl || project?.url;
+  const isCaseStudy = !url || url.includes('github.com');
 
   const image =
     propImage ||
@@ -62,7 +65,9 @@ export function ProjectCard({
   return (
     <div
       id={`project-card-${index}`}
-      className="group relative flex h-[480px] w-full flex-col overflow-hidden rounded-[2rem] bg-transparent shadow-xl transition-all duration-300 hover:-translate-y-1.5 isolate"
+      className={`group relative flex w-full flex-col overflow-hidden rounded-[2rem] bg-transparent shadow-xl transition-all duration-300 hover:-translate-y-1.5 isolate ${
+        isExpanded ? 'min-h-[480px]' : 'h-[480px]'
+      }`}
     >
       {/* ── TOP: Image Section (Clean rounded top with zero dark bleed) ── */}
       <div className="relative h-48 sm:h-52 w-full shrink-0 overflow-hidden rounded-t-[2rem] bg-transparent">
@@ -95,8 +100,17 @@ export function ProjectCard({
             )}
           </div>
 
-          {/* Description with Uniform 3-Line Clamp */}
-          <p className="line-clamp-3 text-xs sm:text-sm leading-relaxed text-zinc-400">
+          {/* Description with Uniform 3-Line Clamp & Click-to-Expand */}
+          <p
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsExpanded((prev) => !prev);
+            }}
+            aria-expanded={isExpanded}
+            className={`cursor-pointer text-xs sm:text-sm leading-relaxed text-zinc-400 transition-colors duration-200 hover:text-zinc-300 ${
+              isExpanded ? '' : 'line-clamp-3'
+            }`}
+          >
             {desc}
           </p>
         </div>
@@ -108,17 +122,21 @@ export function ProjectCard({
             target={url ? '_blank' : undefined}
             rel={url ? 'noopener noreferrer' : undefined}
             className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-full bg-white py-2.5 text-xs sm:text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
-            aria-label={url ? `Visit live site for ${title}` : `Case study and details for ${title}`}
+            aria-label={
+              isCaseStudy
+                ? `Case study and details for ${title}`
+                : `Visit live site for ${title}`
+            }
           >
-            {url ? (
-              <>
-                <span>{tWorks.visitLive.replace(' ↗', '')}</span>
-                <span>↗</span>
-              </>
-            ) : (
+            {isCaseStudy ? (
               <>
                 <span className="font-mono text-xs text-zinc-500">&lt;/&gt;</span>
                 <span>{tWorks.caseStudy.replace('</> ', '')}</span>
+              </>
+            ) : (
+              <>
+                <span>{tWorks.visitLive.replace(' ↗', '')}</span>
+                <span>↗</span>
               </>
             )}
           </a>
