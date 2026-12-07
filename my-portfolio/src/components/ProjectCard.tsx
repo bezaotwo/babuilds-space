@@ -18,6 +18,9 @@ const fallbackImages: Record<string, string> = {
   'Crown Conference Platform': '/crown-ss.webp',
   'Crown E-Commerce': '/crown-ss.webp',
   'Old Boutique': '/oldbutik-ss.webp',
+  'credit card fraud & customer segmentation analysis': '/fraud-rate-by-hour.webp',
+  'kredi kartı dolandırıcılık ve müşteri segmentasyonu analizi': '/fraud-rate-by-hour.webp',
+  'Credit Card Fraud & Customer Segmentation Analysis': '/fraud-rate-by-hour.webp',
 };
 
 export interface ProjectCardProps {

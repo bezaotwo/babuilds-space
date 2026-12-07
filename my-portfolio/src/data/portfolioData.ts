@@ -118,6 +118,16 @@ export const portfolioData: PortfolioData = {
             date: "Aug 2026",
             url: "https://oldboutique.com.tr/",
             image: "/oldbutik-ss.webp"
+        },
+        {
+            title: "Credit Card Fraud & Customer Segmentation Analysis",
+            role: "Data Analyst & ML Researcher",
+            desc: "End-to-end payments analytics on 1.3M synthetic credit card transactions. Uncovered that night-time transactions (22:00–03:59) drive 84.8% of fraud despite making up 23.5% of volume, segmented cardholders into 4 behavioral profiles via K-Means, and evaluated Logistic Regression vs. Decision Tree models for fraud detection.",
+            tags: ["Python", "Pandas", "Scikit-learn", "Data Analytics", "Machine Learning"],
+            date: "Dec 2026",
+            url: "https://github.com/bezaotwo/credit-card-fraud-analysis",
+            image: "/fraud-rate-by-hour.webp",
+            image2: "/fraud-rate-by-category.webp"
         }
     ],
     experiences: [
