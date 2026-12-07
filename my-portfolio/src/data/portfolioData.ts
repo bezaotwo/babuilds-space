@@ -83,7 +83,7 @@ export const portfolioData: PortfolioData = {
             desc: "Examined over 30,000 data points to reveal gender disparities in technical roles with interactive dashboards.",
             tags: ["Python", "SQL", "Data Preprocessing", "Statistical Analysis"],
             date: "Nov 2024",
-            image: "/gendergapintech-v1.webp"
+            image: "/gendergapintech-v2.webp"
         },
         {
             title: "Global Email Database Analysis",
@@ -91,7 +91,7 @@ export const portfolioData: PortfolioData = {
             desc: "Executed large-scale data analysis on a database of 190,000+ records using Python. Cleaned, segmented, and visualized records by domain, active status, and behavioral intent.",
             tags: ["Python", "Data Segmentation", "Data Cleaning", "Analytics"],
             date: "May 2026",
-            image: "/globalvision2000-EMAIL-ANALYSIS.webp"
+            image: "/globalemail-v2.webp"
         },
         {
             title: "Global Vision 2000",
