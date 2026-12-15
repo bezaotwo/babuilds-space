@@ -54,7 +54,7 @@ export function ProjectCard({
   const date = propDate || project?.date;
   const image2 = propImage2 || project?.image2;
   const url = propUrl || project?.url;
-  const isCaseStudy = !url || url.includes('github.com');
+  const isCaseStudy = !url || url.endsWith('.html') && url.startsWith('/') || url.includes('github.com');
 
   const image =
     propImage ||

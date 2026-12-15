@@ -141,6 +141,15 @@ export const translations: Record<'en' | 'tr', TranslationDictionary> = {
       caseStudy: '</> case study & details',
       projects: [
         {
+          title: 'Luma',
+          role: 'App design and development',
+          desc: 'Luma helps people maintain boundaries after a breakup. A no-contact timer tracks time apart, daily check-ins capture changes in mood, and a private letter space lets users write what they want to say without sending it.',
+          tags: ['React', 'TypeScript', 'PWA'],
+          url: '/luma-en.html',
+          image: '/luma-welcome.webp',
+          image2: '/luma-dashboard.webp',
+        },
+        {
           title: 'pedagojikuyku.com',
           role: 'Independent Developer',
           desc: 'Full-stack web application for educational sleep content with user auth, Supabase database, and responsive UI.',
@@ -427,6 +436,15 @@ export const translations: Record<'en' | 'tr', TranslationDictionary> = {
       visitLive: 'canlı incele ↗',
       caseStudy: '</> vaka analizi & detaylar',
       projects: [
+        {
+          title: 'Luma',
+          role: 'Uygulama tasarımı ve geliştirme',
+          desc: 'Luma, ayrılık sonrası iletişime ara veren kişilerin sınırlarını korumasına yardımcı olur. Kullanıcılar iletişimsiz geçen süreyi takip edebilir, günlük duygu durumlarını kaydedebilir ve göndermeden içlerini dökebilecekleri mektuplar yazabilir.',
+          tags: ['React', 'TypeScript', 'PWA'],
+          url: '/luma-tr.html',
+          image: '/luma-welcome.webp',
+          image2: '/luma-dashboard.webp',
+        },
         {
           title: 'pedagojikuyku.com',
           role: 'Bağımsız Geliştirici',
