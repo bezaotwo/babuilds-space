@@ -136,12 +136,13 @@ export const translations: Record<'en' | 'tr', TranslationDictionary> = {
       cvBtn: 'download cv',
     },
     works: {
-      heading: 'works',
+      heading: 'Selected work',
       visitLive: 'visit live ↗',
-      caseStudy: '</> case study & details',
+      caseStudy: 'Read case study',
       projects: [
         {
           title: 'Luma',
+          featuredOrder: 1,
           role: 'App design and development',
           desc: 'Luma helps people maintain boundaries after a breakup. A no-contact timer tracks time apart, daily check-ins capture changes in mood, and a private letter space lets users write what they want to say without sending it.',
           tags: ['React', 'TypeScript', 'PWA'],
@@ -152,14 +153,15 @@ export const translations: Record<'en' | 'tr', TranslationDictionary> = {
         {
           title: 'pedagojikuyku.com',
           role: 'Independent Developer',
-          desc: 'Full-stack web application for educational sleep content with user auth, Supabase database, and responsive UI.',
+          desc: 'Built the sleep education platform and ran Meta Ads campaigns. I also refined the steps from discovering the service to making a purchase.',
           tags: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
           date: 'Dec 2025',
           url: 'https://pedagojikuyku.com',
           image: '/pedagojikuyku-ss.webp',
         },
         {
-          title: 'nevzatyildirim.com',
+          title: 'Nevzat Yıldırım',
+          featuredOrder: 2,
           role: 'Independent Developer',
           desc: 'Professional portfolio website built with Vite and React focusing on performance and editorial aesthetics.',
           tags: ['Vite', 'React', 'TypeScript'],
@@ -177,8 +179,9 @@ export const translations: Record<'en' | 'tr', TranslationDictionary> = {
           image: '/gendergapintech-v2.webp',
         },
         {
-          title: 'global email database analysis',
-          role: 'Data Analyst & Researcher',
+          title: 'Global Vision 2000 · Email database analysis',
+          url: '/global-vision-en.html',
+          role: 'Paid client project · Data analyst',
           desc: 'Executed large-scale data analysis on a database of 190,000+ records using Python. Cleaned, segmented, and visualized records by domain, active status, and behavioral intent.',
           tags: ['Python', 'Data Segmentation', 'Data Cleaning', 'Analytics'],
           date: 'May 2026',
@@ -202,7 +205,8 @@ export const translations: Record<'en' | 'tr', TranslationDictionary> = {
           image2: '/crown-ss2.webp',
         },
         {
-          title: 'old boutique',
+          title: 'Old Boutique',
+          featuredOrder: 3,
           role: 'Shopify Developer & UI/UX Designer',
           desc: 'Comprehensive Shopify mobile UI/UX optimization, WCAG accessibility compliance, collection filtering architecture, and minimalist visual overhaul.',
           tags: ['Shopify', 'UI/UX Optimization', 'Liquid', 'E-Commerce'],
@@ -432,12 +436,13 @@ export const translations: Record<'en' | 'tr', TranslationDictionary> = {
       cvBtn: 'özgeçmişi indir',
     },
     works: {
-      heading: 'projeler',
+      heading: 'Seçili projeler',
       visitLive: 'canlı incele ↗',
-      caseStudy: '</> vaka analizi & detaylar',
+      caseStudy: 'Vaka incelemesini oku',
       projects: [
         {
           title: 'Luma',
+          featuredOrder: 1,
           role: 'Uygulama tasarımı ve geliştirme',
           desc: 'Luma, ayrılık sonrası iletişime ara veren kişilerin sınırlarını korumasına yardımcı olur. Kullanıcılar iletişimsiz geçen süreyi takip edebilir, günlük duygu durumlarını kaydedebilir ve göndermeden içlerini dökebilecekleri mektuplar yazabilir.',
           tags: ['React', 'TypeScript', 'PWA'],
@@ -448,14 +453,15 @@ export const translations: Record<'en' | 'tr', TranslationDictionary> = {
         {
           title: 'pedagojikuyku.com',
           role: 'Bağımsız Geliştirici',
-          desc: 'Kullanıcı kimlik doğrulaması, Supabase veritabanı ve duyarlı arayüz ile eğitici uyku içerikleri için full-stack web uygulaması.',
+          desc: 'Uyku eğitimi platformunu geliştirdim ve Meta reklam kampanyalarını yönettim. Hizmeti keşfetmekten satın almaya uzanan adımları da iyileştirdim.',
           tags: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
           date: 'Ara 2025',
           url: 'https://pedagojikuyku.com',
           image: '/pedagojikuyku-ss.webp',
         },
         {
-          title: 'nevzatyildirim.com',
+          title: 'Nevzat Yıldırım',
+          featuredOrder: 2,
           role: 'Bağımsız Geliştirici',
           desc: 'Yüksek performans ve editoryal estetiğe odaklanan, Vite ve React ile geliştirilmiş profesyonel portfolyo web sitesi.',
           tags: ['Vite', 'React', 'TypeScript'],
@@ -473,8 +479,9 @@ export const translations: Record<'en' | 'tr', TranslationDictionary> = {
           image: '/gendergapintech-v2.webp',
         },
         {
-          title: 'global email database analysis',
-          role: 'Veri Analisti & Araştırmacı',
+          title: 'Global Vision 2000 · E-posta veri tabanı analizi',
+          url: '/global-vision-tr.html',
+          role: 'Ücretli müşteri projesi · Veri analisti',
           desc: "Python kullanarak 190.000'den fazla kayıttan oluşan veri tabanı üzerinde kapsamlı analiz gerçekleştirildi; veriler temizlendi, segmente edildi ve görselleştirildi.",
           tags: ['Python', 'Veri Segmentasyonu', 'Veri Temizleme', 'Analitik'],
           date: 'May 2026',
@@ -498,7 +505,8 @@ export const translations: Record<'en' | 'tr', TranslationDictionary> = {
           image2: '/crown-ss2.webp',
         },
         {
-          title: 'old boutique',
+          title: 'Old Boutique',
+          featuredOrder: 3,
           role: 'Shopify Geliştirici & UI/UX Tasarımcı',
           desc: 'Shopify mobil UI/UX optimizasyonu, WCAG erişilebilirlik standartları uyumu, filtreleme altyapısı ve minimalist arayüz modernizasyonu.',
           tags: ['Shopify', 'UI/UX Optimizasyon', 'Liquid', 'E-Ticaret'],

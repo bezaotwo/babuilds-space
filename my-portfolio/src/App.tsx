@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { Header } from './components/Header';
-import { WordHeroPage } from './components/WordHeroPage';
 import { ProjectCard } from './components/ProjectCard';
 import { ProposalForm } from './components/ProposalForm';
 import { TornEdge } from './components/TornEdge';
@@ -65,7 +64,7 @@ function Reveal({
   return (
     <div
       ref={ref}
-      className={className}
+      className={`portfolio-reveal ${className}`}
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? 'translateY(0)' : 'translateY(24px)',
@@ -90,67 +89,119 @@ function SectionHeading({ children, className = '' }: { children: React.ReactNod
 
 // ─── Tagline / CTA ────────────────────────────────────────────────────────────
 
-function TaglineSection() {
+function PortfolioHero() {
   const { lang } = useLanguage();
-  const t = translations[lang].heroCurtain;
+  const en = lang === 'en';
+  const { prefix, words } = translations[lang].hero;
+  const prefixRef = useRef<HTMLParagraphElement>(null);
+  const wordsRef = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const prefixEl = prefixRef.current;
+    const list = wordsRef.current;
+    if (!prefixEl || !list) return;
+    let frame = 0;
+    function measure() {
+      frame = 0;
+      const bounds = prefixEl!.getBoundingClientRect();
+      const center = bounds.top + bounds.height / 2;
+      let nearest = 0;
+      let distance = Infinity;
+      Array.from(list!.children).forEach((item, i) => {
+        const row = item.getBoundingClientRect();
+        const delta = Math.abs(row.top + row.height / 2 - center);
+        if (delta < distance) { nearest = i; distance = delta; }
+      });
+      setActive(nearest);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [lang]);
 
   return (
-    <section
-      id="tagline"
-      className="pt-24 pb-16 px-4 sm:px-6 max-w-6xl mx-auto text-center"
-    >
-      <Reveal>
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#09090b] leading-snug max-w-3xl mx-auto">
-          {t.tagline}
-        </h2>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <a
-            id="cta-contact"
-            href="#contact"
-            className="inline-flex items-center gap-2 bg-[#09090b] hover:bg-[#280970] text-white px-6 py-3.5 rounded-2xl text-sm font-semibold transition-all duration-200 shadow-md hover:shadow-lg min-h-[44px] min-w-[44px]"
-          >
-            <Mail className="w-4 h-4 text-purple-300" />
-            <span>{t.contactBtn}</span>
-          </a>
-          <a
-            id="cta-cv"
-            href="/Beyzanur%20Acisu%20-%20Master%20CV.pdf"
-            download="Beyzanur_Acisu_Master_CV.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-white hover:bg-zinc-50 text-[#09090b] border border-zinc-300 hover:border-[#280970] px-6 py-3.5 rounded-2xl text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-md min-h-[44px] min-w-[44px]"
-          >
-            <Download className="w-4 h-4 text-[#280970]" />
-            <span>{t.cvBtn}</span>
-          </a>
+    <section id="home" className="studio-hero text-white">
+      <div className="word-stage">
+        <div className="word-track">
+          <p ref={prefixRef}>{prefix.trim()}</p>
+          <ul ref={wordsRef}>
+            {words.map((word, index) => (
+              <li key={word} className={index === active ? 'current-word' : undefined}>{word}</li>
+            ))}
+          </ul>
         </div>
-      </Reveal>
+      </div>
+      <div className="mx-auto max-w-6xl px-5 pb-9 sm:px-6 md:pb-12">
+        <div className="mx-auto flex flex-col items-center text-center">
+          <h1 className="text-5xl font-semibold leading-tight tracking-tight sm:text-6xl">Beyzanur Acısu</h1>
+          <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-zinc-200">
+            {en ? 'I build digital products, study how people use them, and run campaigns to reach new customers.' : 'Dijital ürünler geliştiriyor, insanların bu ürünleri nasıl kullandığını araştırıyor ve yeni müşterilere ulaşmak için kampanyalar yürütüyorum.'}
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-5">
+            <a href="#works" className="inline-flex min-h-[44px] items-center rounded-full bg-purple-200 px-5 font-semibold text-zinc-950">
+              {en ? 'Explore selected work' : 'Seçili projeleri keşfet'} ↓
+            </a>
+            <a href="/Beyzanur%20Acisu%20-%20Master%20CV.pdf" download className="inline-flex min-h-[44px] items-center gap-2 text-sm">
+              <Download size={16} /> {translations[lang].heroCurtain.cvBtn}
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
 
-// ─── Works ────────────────────────────────────────────────────────────────────
-
 function WorksSection() {
   const { lang } = useLanguage();
-  const t = translations[lang].works;
-  const projects = t.projects || [];
-
+  const { heading, projects } = translations[lang].works;
+  const featured = projects.filter(p => p.featuredOrder).sort((a, b) => a.featuredOrder! - b.featuredOrder!);
+  const more = projects.filter(p => !p.featuredOrder);
   return (
-    <section
-      id="works"
-      className="py-20 max-w-6xl mx-auto w-full px-4 sm:px-6"
-    >
-      <Reveal>
-        <SectionHeading>{t.heading}</SectionHeading>
-      </Reveal>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-6 md:gap-8 max-w-6xl mx-auto">
-        {projects.map((project, index) => (
-          <Reveal key={project.title} delay={index * 90}>
-            <ProjectCard project={project} index={index} />
-          </Reveal>
-        ))}
+    <section id="works" className="mx-auto max-w-6xl scroll-mt-14 px-4 py-16 sm:px-6">
+      <SectionHeading>{heading}</SectionHeading>
+      <div className="grid gap-6 md:grid-cols-3">
+        {featured.map(project => <ProjectCard key={project.title} project={project} />)}
       </div>
+      <details className="mt-10 rounded-2xl border border-purple-200 bg-purple-50/60 px-5 py-1">
+        <summary className="cursor-pointer py-3 font-semibold">{lang === 'en' ? 'More work' : 'Diğer projeler'} ({more.length})</summary>
+        <div className="grid gap-6 py-5 md:grid-cols-2 lg:grid-cols-3">
+          {more.map(project => <ProjectCard key={project.title} project={project} />)}
+        </div>
+      </details>
+      <aside className="mt-10 rounded-3xl bg-[#191521] text-zinc-100 p-6 sm:p-8">
+        <h3 className="text-2xl font-semibold tracking-tight">
+          {lang === 'en' ? 'Designing an animated door' : 'Bir kapı animasyonu tasarlamak'}
+        </h3>
+        <p className="mt-3 max-w-3xl leading-relaxed">
+          {lang === 'en'
+            ? 'Before I write a prompt, I sketch a low-fidelity wireframe. Once the layout is on paper, I decide where motion would help someone use the page.'
+            : 'Yapay zekâya bir komut yazmadan önce sayfa düzenini kabaca çizerim. Taslağı görünce hangi noktada bir hareketin sayfayı kullanmayı kolaylaştıracağına karar veririm.'}
+        </p>
+        <div className="mt-5 grid gap-5 border-t border-purple-300/25 pt-5 sm:grid-cols-2">
+          <div>
+            <h4 className="font-semibold">{lang === 'en' ? 'The first attempt' : 'İlk deneme'}</h4>
+            <p className="mt-1 text-sm leading-relaxed">{lang === 'en'
+              ? 'For one website, I asked AI to animate a door. The first version moved differently from what I had pictured, so I looked into how other designers approached that effect.'
+              : 'Bir web sitesi için yapay zekâdan bir kapıyı hareketlendirmesini istedim. İlk denemede kapının hareketi hayal ettiğimden farklıydı. Ben de başka tasarımcıların bu efekti nasıl yaptığını araştırdım.'}</p>
+          </div>
+          <div>
+            <h4 className="font-semibold">{lang === 'en' ? 'Choosing the motion' : 'Hareket seçimi'}</h4>
+            <p className="mt-1 text-sm leading-relaxed">{lang === 'en'
+              ? 'I found a lightweight approach that was straightforward to implement. I wanted the door to move the way I intended while people could still get to what they came for.'
+              : 'Siteye az yük getiren, uygulaması kolay bir yöntem buldum. Kapının istediğim gibi hareket etmesi kadar, ziyaretçinin sayfada yapmak istediği işe rahatça devam edebilmesi de önemliydi.'}</p>
+          </div>
+        </div>
+      </aside>
+
     </section>
   );
 }
@@ -455,27 +506,18 @@ function Footer() {
 // ─── Main Portfolio Content (Inside Language Context) ─────────────────────────
 
 function PortfolioContent() {
-  const { lang } = useLanguage();
-  const heroT = translations[lang].hero;
-
   return (
     <>
       <Header />
-
-      <WordHeroPage
-        key={lang} // Re-initialize word animation on language change
-        prefix={heroT.prefix}
-        items={heroT.words}
-      >
-        {/* ── Everything below lives on the rising white curtain ── */}
-        <TaglineSection />
+      <PortfolioHero />
+      <main className="content-curtain bg-white text-zinc-950">
         <WorksSection />
         <AboutSection />
         <ExperienceSection />
         <SkillsSection />
         <ContactSection />
         <Footer />
-      </WordHeroPage>
+      </main>
     </>
   );
 }

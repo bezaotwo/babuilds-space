@@ -104,7 +104,7 @@ export function ProposalForm() {
 
   const handleSelectService = (id: string) => {
     if (id !== serviceId) {
-      setScopeId(''); // Reset scope selection if service changes
+      setScopeId('');
     }
     setServiceId(id);
     setStep(2);
@@ -184,11 +184,22 @@ export function ProposalForm() {
 
   return (
     <div className="w-full max-w-2xl mx-auto">
-      {/* ─── Elevated Dark Card ─── */}
-      <div className="relative overflow-hidden bg-slate-900/90 border border-white/10 rounded-[2.5rem] p-7 sm:p-10 md:p-12 shadow-2xl backdrop-blur-xl transition-all duration-300">
-        {/* Glow Accent */}
-        <div className="pointer-events-none absolute -top-24 -right-24 w-60 h-60 bg-[#7c3aed]/20 rounded-full blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 w-60 h-60 bg-[#280970]/30 rounded-full blur-3xl" />
+      {/* ─── Studio Hero Gradient Card ─── */}
+      <div
+        className="relative overflow-hidden border border-white/10 rounded-3xl p-7 sm:p-10 md:p-12 shadow-[0_24px_60px_rgba(20,16,25,0.28)] transition-all duration-300"
+        style={{
+          background: 'radial-gradient(ellipse at 84% 14%, #352347, transparent 56%), #141019',
+        }}
+      >
+        {/* Subtle Hero Grid Overlay */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              'linear-gradient(#ffffff07 1px, transparent 1px), linear-gradient(90deg, #ffffff07 1px, transparent 1px)',
+            backgroundSize: '42px 42px',
+          }}
+        />
 
         {/* Stepper Progress Bar */}
         <div className="relative z-10 flex items-center justify-between gap-2 mb-8">
@@ -196,16 +207,17 @@ export function ProposalForm() {
             {[1, 2, 3].map((s) => (
               <div
                 key={s}
-                className={`h-2 rounded-full transition-all duration-400 ${step === s
-                  ? 'w-10 bg-[#7c3aed] shadow-sm shadow-purple-500/50'
-                  : step > s || submitted
-                    ? 'w-4 bg-purple-900/80'
-                    : 'w-4 bg-white/10'
-                  }`}
+                className={`h-2 rounded-full transition-all duration-400 ${
+                  step === s
+                    ? 'w-10 bg-purple-300 shadow-sm shadow-purple-400/40'
+                    : step > s || submitted
+                      ? 'w-4 bg-purple-400/50'
+                      : 'w-4 bg-white/15'
+                }`}
               />
             ))}
           </div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+          <span className="text-xs font-semibold uppercase tracking-wider text-purple-200/75">
             {submitted ? t.complete : t.stepOf.replace('{step}', String(step))}
           </span>
         </div>
@@ -215,30 +227,30 @@ export function ProposalForm() {
           {submitted ? (
             /* Success State */
             <div className="text-center py-6 animate-in fade-in zoom-in-95 duration-300">
-              <div className="w-16 h-16 rounded-full bg-[#280970]/40 border border-purple-500/30 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-purple-950/50">
-                <CheckCircle2 className="w-8 h-8 text-purple-300" />
+              <div className="w-16 h-16 rounded-full bg-white/[0.06] border border-purple-300/30 flex items-center justify-center mx-auto mb-5">
+                <CheckCircle2 className="w-8 h-8 text-purple-200" />
               </div>
               <h3 className="text-2xl font-bold text-white tracking-tight lowercase">
                 {t.step3.successTitle}
               </h3>
               <p className="text-zinc-300 text-sm mt-2 max-w-md mx-auto leading-relaxed">
                 {t.step3.successDescPart1}{' '}
-                <span className="text-purple-300 font-semibold">{activeServiceObj.label}</span>{' '}
+                <span className="text-purple-200 font-semibold">{activeServiceObj.label}</span>{' '}
                 {t.step3.successDescPart2}{' '}
-                <span className="text-purple-300 font-semibold">{activeScopeObj?.label || ''}</span>{' '}
+                <span className="text-purple-200 font-semibold">{activeScopeObj?.label || ''}</span>{' '}
                 {t.step3.successDescPart3}{' '}
-                <span className="text-white font-medium underline underline-offset-4 decoration-purple-400">
+                <span className="text-white font-medium underline underline-offset-4 decoration-purple-300">
                   {email}
                 </span>.
               </p>
-              <p className="text-purple-200 text-xs mt-3 font-medium">
+              <p className="text-purple-200/80 text-xs mt-3 font-medium">
                 I will review your requirements and respond to your email within 24 hours.
               </p>
 
               <button
                 type="button"
                 onClick={handleReset}
-                className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all min-h-[44px] min-w-[44px] cursor-pointer"
+                className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-zinc-200 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 transition-all min-h-[44px] min-w-[44px] cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>{t.step3.resetBtn}</span>
@@ -251,7 +263,7 @@ export function ProposalForm() {
                 <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight lowercase">
                   {t.step1.title}
                 </h3>
-                <p className="text-zinc-400 text-sm mt-1.5">
+                <p className="text-zinc-300/80 text-sm mt-1.5">
                   {t.step1.desc}
                 </p>
               </div>
@@ -265,14 +277,15 @@ export function ProposalForm() {
                       key={opt.id}
                       type="button"
                       onClick={() => handleSelectService(opt.id)}
-                      className={`group w-full text-left p-4 sm:p-5 rounded-2xl border transition-all duration-200 flex items-center justify-between min-h-[64px] cursor-pointer ${isSelected
-                        ? 'bg-[#280970]/50 border-purple-500 text-white shadow-lg shadow-purple-950/40'
-                        : 'bg-white/5 hover:bg-white/10 border-white/10 hover:border-purple-400/40 text-zinc-200'
-                        }`}
+                      className={`group w-full text-left p-4 sm:p-5 rounded-2xl border transition-all duration-200 flex items-center justify-between min-h-[64px] cursor-pointer ${
+                        isSelected
+                          ? 'bg-white/[0.09] border-purple-300/60 text-white'
+                          : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10 hover:border-purple-300/40 text-zinc-200'
+                      }`}
                     >
                       <div className="flex items-center gap-4">
-                        <div className="w-11 h-11 rounded-xl bg-white/10 group-hover:bg-[#280970] group-hover:text-purple-200 border border-white/10 flex items-center justify-center transition-colors shrink-0">
-                          <Icon className="w-5 h-5 text-purple-300" />
+                        <div className="w-11 h-11 rounded-xl bg-white/[0.07] group-hover:bg-purple-300/20 border border-white/10 flex items-center justify-center transition-colors shrink-0">
+                          <Icon className="w-5 h-5 text-purple-200" />
                         </div>
                         <div>
                           <p className="text-base font-semibold text-white lowercase">
@@ -283,11 +296,11 @@ export function ProposalForm() {
                       </div>
                       <div className="shrink-0 ml-2 flex items-center justify-center">
                         {isSelected ? (
-                          <div className="w-5 h-5 rounded-full bg-[#7c3aed] flex items-center justify-center text-white transition-all duration-200 shadow-sm shadow-purple-500/50">
+                          <div className="w-5 h-5 rounded-full bg-purple-200 flex items-center justify-center text-zinc-950 transition-all duration-200">
                             <Check className="w-3.5 h-3.5 stroke-[3]" />
                           </div>
                         ) : (
-                          <div className="w-5 h-5 rounded-full border border-white/20 transition-all duration-200 group-hover:border-purple-400/50" />
+                          <div className="w-5 h-5 rounded-full border border-white/25 transition-all duration-200 group-hover:border-purple-300/60" />
                         )}
                       </div>
                     </button>
@@ -303,9 +316,9 @@ export function ProposalForm() {
                   <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight lowercase">
                     {t.step2.title}
                   </h3>
-                  <p className="text-zinc-400 text-sm mt-1.5">
+                  <p className="text-zinc-300/80 text-sm mt-1.5">
                     {t.step2.tailoredFor}{' '}
-                    <span className="text-purple-300 font-semibold">{activeServiceObj.label}</span>:
+                    <span className="text-purple-200 font-semibold">{activeServiceObj.label}</span>:
                   </p>
                 </div>
               </div>
@@ -319,14 +332,15 @@ export function ProposalForm() {
                       key={opt.id}
                       type="button"
                       onClick={() => handleSelectScope(opt.id)}
-                      className={`group w-full text-left p-4 sm:p-5 rounded-2xl border transition-all duration-200 flex items-center justify-between min-h-[64px] cursor-pointer ${isSelected
-                        ? 'bg-[#280970]/50 border-purple-500 text-white shadow-lg shadow-purple-950/40'
-                        : 'bg-white/5 hover:bg-white/10 border-white/10 hover:border-purple-400/40 text-zinc-200'
-                        }`}
+                      className={`group w-full text-left p-4 sm:p-5 rounded-2xl border transition-all duration-200 flex items-center justify-between min-h-[64px] cursor-pointer ${
+                        isSelected
+                          ? 'bg-white/[0.09] border-purple-300/60 text-white'
+                          : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10 hover:border-purple-300/40 text-zinc-200'
+                      }`}
                     >
                       <div className="flex items-center gap-4">
-                        <div className="w-11 h-11 rounded-xl bg-white/10 group-hover:bg-[#280970] group-hover:text-purple-200 border border-white/10 flex items-center justify-center transition-colors shrink-0">
-                          <Icon className="w-5 h-5 text-purple-300" />
+                        <div className="w-11 h-11 rounded-xl bg-white/[0.07] group-hover:bg-purple-300/20 border border-white/10 flex items-center justify-center transition-colors shrink-0">
+                          <Icon className="w-5 h-5 text-purple-200" />
                         </div>
                         <div>
                           <p className="text-base font-semibold text-white lowercase">
@@ -337,11 +351,11 @@ export function ProposalForm() {
                       </div>
                       <div className="shrink-0 ml-2 flex items-center justify-center">
                         {isSelected ? (
-                          <div className="w-5 h-5 rounded-full bg-[#7c3aed] flex items-center justify-center text-white transition-all duration-200 shadow-sm shadow-purple-500/50">
+                          <div className="w-5 h-5 rounded-full bg-purple-200 flex items-center justify-center text-zinc-950 transition-all duration-200">
                             <Check className="w-3.5 h-3.5 stroke-[3]" />
                           </div>
                         ) : (
-                          <div className="w-5 h-5 rounded-full border border-white/20 transition-all duration-200 group-hover:border-purple-400/50" />
+                          <div className="w-5 h-5 rounded-full border border-white/25 transition-all duration-200 group-hover:border-purple-300/60" />
                         )}
                       </div>
                     </button>
@@ -367,19 +381,19 @@ export function ProposalForm() {
                 <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight lowercase">
                   {t.step3.title}
                 </h3>
-                <p className="text-zinc-400 text-sm mt-1.5">
+                <p className="text-zinc-300/80 text-sm mt-1.5">
                   {t.step3.desc}
                 </p>
               </div>
 
               {/* Summary tags with dynamic icons */}
               <div className="flex flex-wrap gap-2 pt-1">
-                <span className="inline-flex items-center gap-1.5 bg-[#280970]/50 border border-purple-500/30 text-purple-200 text-xs px-3 py-1.5 rounded-full font-medium">
-                  <ServiceIcon className="w-3.5 h-3.5 text-purple-300" />
+                <span className="inline-flex items-center gap-1.5 bg-white/[0.07] border border-purple-300/30 text-purple-200 text-xs px-3 py-1.5 rounded-full font-medium">
+                  <ServiceIcon className="w-3.5 h-3.5 text-purple-200" />
                   {activeServiceObj.label}
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-[#280970]/50 border border-purple-500/30 text-purple-200 text-xs px-3 py-1.5 rounded-full font-medium">
-                  <ScopeIcon className="w-3.5 h-3.5 text-purple-300" />
+                <span className="inline-flex items-center gap-1.5 bg-white/[0.07] border border-purple-300/30 text-purple-200 text-xs px-3 py-1.5 rounded-full font-medium">
+                  <ScopeIcon className="w-3.5 h-3.5 text-purple-200" />
                   {activeScopeObj ? activeScopeObj.label : ''}
                 </span>
               </div>
@@ -398,13 +412,13 @@ export function ProposalForm() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={t.step3.placeholder}
-                      className="w-full bg-white/5 border border-white/15 focus:border-[#7c3aed] focus:ring-2 focus:ring-[#7c3aed]/40 rounded-2xl px-4 py-3.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none transition-all min-h-[48px]"
+                      className="w-full bg-white/[0.05] border border-white/15 focus:border-purple-300 focus:ring-2 focus:ring-purple-300/25 rounded-2xl px-4 py-3.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none transition-all min-h-[48px]"
                     />
                   </div>
                 </div>
 
                 {error && (
-                  <div className="p-3.5 rounded-2xl bg-red-950/50 border border-red-500/40 text-red-200 text-xs font-medium leading-relaxed">
+                  <div className="p-3.5 rounded-2xl bg-red-950/60 border border-red-500/40 text-red-200 text-xs font-medium leading-relaxed">
                     {error}
                   </div>
                 )}
@@ -412,16 +426,16 @@ export function ProposalForm() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full min-h-[48px] bg-[#280970] hover:bg-[#3b1299] text-white text-sm font-semibold rounded-full flex items-center justify-center gap-2 transition-all duration-200 shadow-lg shadow-purple-950/50 hover:shadow-purple-900/60 disabled:opacity-60 cursor-pointer"
+                  className="w-full min-h-[48px] bg-purple-200 hover:bg-purple-100 text-zinc-950 text-sm font-semibold rounded-full flex items-center justify-center gap-2 transition-all duration-200 disabled:opacity-60 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <span className="inline-flex items-center gap-2">
-                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span className="w-4 h-4 border-2 border-zinc-950/30 border-t-zinc-950 rounded-full animate-spin" />
                       {t.step3.submittingBtn}
                     </span>
                   ) : (
                     <>
-                      <Send className="w-4 h-4 text-purple-300" />
+                      <Send className="w-4 h-4 text-zinc-950" />
                       <span>{t.step3.submitBtn}</span>
                     </>
                   )}

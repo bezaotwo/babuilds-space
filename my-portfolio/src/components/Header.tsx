@@ -46,7 +46,7 @@ export function Header() {
     { label: t.home, href: '#home' },
     { label: t.works, href: '#works' },
     { label: t.skills, href: '#skills' },
-    { label: t.contact, href: '#contact' },
+    { label: t.experience, href: '#experience' },
   ];
 
   useEffect(() => {
@@ -111,6 +111,7 @@ export function Header() {
                   id={`header-lang-${l}`}
                   type="button"
                   onClick={() => handleLangSelect(l)}
+                  aria-pressed={lang === l}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-medium uppercase tracking-wider transition-all duration-200 min-h-[38px] min-w-[38px] flex items-center justify-center cursor-pointer ${
                     lang === l
                       ? 'bg-[#280971] text-white shadow-sm'
@@ -142,6 +143,7 @@ export function Header() {
                   id={`header-lang-mobile-${l}`}
                   type="button"
                   onClick={() => handleLangSelect(l)}
+                  aria-pressed={lang === l}
                   className={`px-2.5 py-1 rounded-full text-xs font-medium uppercase tracking-wider transition-colors cursor-pointer ${
                     lang === l
                       ? 'bg-[#280971] text-white shadow-sm'

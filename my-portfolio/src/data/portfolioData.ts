@@ -7,6 +7,7 @@ export interface Project {
     url?: string;
     image?: string;
     image2?: string;
+    featuredOrder?: number;
 }
 
 export interface Skills {

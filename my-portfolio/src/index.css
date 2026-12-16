@@ -87,3 +87,36 @@
     transition: color 0.2s ease, text-shadow 0.2s ease, -webkit-text-fill-color 0.2s ease;
   }
 }
+
+.studio-hero {
+  background: radial-gradient(ellipse at 84% 14%, #352347, transparent 56%), #141019;
+}
+.word-stage {
+  --pin: clamp(5rem, 16svh, 8rem);
+  padding: var(--pin) 1rem 2rem;
+  background-image: linear-gradient(#ffffff07 1px, transparent 1px), linear-gradient(90deg, #ffffff07 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.word-track {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .32em;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  font-size: clamp(1.12rem, 4.6vw, 2.6rem);
+  line-height: 1.22;
+}
+.word-track p { position: sticky; top: var(--pin); white-space: nowrap }
+.word-track li { color: #ad9dbb }
+.word-track li.current-word { color: #c69aff }
+@media (prefers-reduced-motion: reduce) {
+  .word-track p { position: static }
+  .word-track li, .word-track li.current-word { color: #d7b8ff }
+}
+:where(section[id]) { scroll-margin-top: 4.5rem }
+:focus-visible { outline: 3px solid #a78bfa; outline-offset: 3px }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  .portfolio-reveal { opacity: 1 !important; transform: none !important; transition: none !important }
+}

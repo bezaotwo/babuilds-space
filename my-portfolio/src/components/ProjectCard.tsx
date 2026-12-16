@@ -1,149 +1,30 @@
-import { useState } from 'react';
 import type { Project } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
 
-// Fallback image mapping
-const fallbackImages: Record<string, string> = {
-  'pedagojikuyku.com': '/pedagojikuyku-ss.webp',
-  'nevzatyildirim.com': '/nevzatyildirim-ss.webp',
-  'gender gap in technology analysis': '/gendergapintech-v2.webp',
-  'global email database analysis': '/globalemail-v2.webp',
-  'global vision 2000': '/globalvision2000-ss.webp',
-  'crown conference platform': '/crown-ss.webp',
-  'crown e-commerce': '/crown-ss.webp',
-  'old boutique': '/oldbutik-ss.webp',
-  'Gender Gap in Technology Analysis': '/gendergapintech-v2.webp',
-  'Global Email Database Analysis': '/globalemail-v2.webp',
-  'Global Vision 2000': '/globalvision2000-ss.webp',
-  'Crown Conference Platform': '/crown-ss.webp',
-  'Crown E-Commerce': '/crown-ss.webp',
-  'Old Boutique': '/oldbutik-ss.webp',
-  'credit card fraud & customer segmentation analysis': '/fraud-rate-by-hour.webp',
-  'kredi kartı dolandırıcılık ve müşteri segmentasyonu analizi': '/fraud-rate-by-hour.webp',
-  'Credit Card Fraud & Customer Segmentation Analysis': '/fraud-rate-by-hour.webp',
-};
-
-export interface ProjectCardProps {
-  project?: Project;
-  title?: string;
-  desc?: string;
-  image?: string;
-  image2?: string;
-  url?: string;
-  date?: string;
-  index?: number;
-}
-
-export function ProjectCard({
-  project,
-  title: propTitle,
-  desc: propDesc,
-  image: propImage,
-  image2: propImage2,
-  url: propUrl,
-  date: propDate,
-  index = 0,
-}: ProjectCardProps) {
+export function ProjectCard({ project }: { project: Project }) {
   const { lang } = useLanguage();
-  const tWorks = translations[lang].works;
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  const title = propTitle || project?.title || '';
-  const desc = propDesc || project?.desc || '';
-  const date = propDate || project?.date;
-  const image2 = propImage2 || project?.image2;
-  const url = propUrl || project?.url;
-  const isCaseStudy = !url || url.endsWith('.html') && url.startsWith('/') || url.includes('github.com');
-
-  const image =
-    propImage ||
-    project?.image ||
-    fallbackImages[title] ||
-    '/pedagojikuyku-ss.webp';
+  const t = translations[lang].works;
+  const { title, role, desc, image, image2, date, url } = project;
+  const internal = url?.startsWith('/');
+  let action = internal ? t.caseStudy : t.visitLive;
+  if (url?.startsWith('https://github.com/')) {
+    action = lang === 'en' ? 'View analysis on GitHub ↗' : 'Analizi GitHub’da incele ↗';
+  }
 
   return (
-    <div
-      id={`project-card-${index}`}
-      className={`group relative flex w-full flex-col overflow-hidden rounded-[2rem] bg-transparent shadow-xl transition-all duration-300 hover:-translate-y-1.5 isolate ${
-        isExpanded ? 'min-h-[480px]' : 'h-[480px]'
-      }`}
-    >
-      {/* ── TOP: Image Section (Clean rounded top with zero dark bleed) ── */}
-      <div className="relative h-48 sm:h-52 w-full shrink-0 overflow-hidden rounded-t-[2rem] bg-transparent">
-        <img
-          src={image}
-          alt={title}
-          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        {image2 && (
-          <img
-            src={image2}
-            alt={`${title} preview 2`}
-            className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none"
-          />
-        )}
+    <article className="group flex flex-col overflow-hidden rounded-3xl border border-violet-950/40 bg-[#19151e] text-white shadow-sm">
+      <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-purple-500/70">
+        <img src={image} loading="lazy" alt={title} className={`h-full w-full object-cover object-top ${title === 'Luma' ? 'scale-[1.85] origin-[50%_40%]' : ''}`} />
+        {image2 && <img src={image2} loading="lazy" alt="" className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity group-hover:opacity-100" />}
       </div>
-
-      {/* ── BOTTOM: Dark Content Body ── */}
-      <div className="flex flex-1 flex-col justify-between p-6 bg-zinc-950 rounded-b-[2rem] border-x border-b border-white/10">
-        <div className="flex flex-col gap-2.5">
-          {/* Title & Date Row */}
-          <div className="flex items-baseline justify-between gap-3">
-            <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white lowercase">
-              {title}
-            </h3>
-            {date && (
-              <span className="shrink-0 font-mono text-xs text-zinc-300">
-                {date}
-              </span>
-            )}
-          </div>
-
-          {/* Description with Uniform 3-Line Clamp & Click-to-Expand */}
-          <p
-            onClick={(e) => {
-              e.stopPropagation();
-              setIsExpanded((prev) => !prev);
-            }}
-            aria-expanded={isExpanded}
-            className={`cursor-pointer text-xs sm:text-sm leading-relaxed text-zinc-400 transition-colors duration-200 hover:text-zinc-300 ${
-              isExpanded ? '' : 'line-clamp-3'
-            }`}
-          >
-            {desc}
-          </p>
-        </div>
-
-        {/* ── ACTION BUTTON: Pinned to Bottom ── */}
-        <div className="mt-4 pt-2">
-          <a
-            href={url || '#contact'}
-            target={url ? '_blank' : undefined}
-            rel={url ? 'noopener noreferrer' : undefined}
-            className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-full bg-white py-2.5 text-xs sm:text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
-            aria-label={
-              isCaseStudy
-                ? `Case study and details for ${title}`
-                : `Visit live site for ${title}`
-            }
-          >
-            {isCaseStudy ? (
-              <>
-                <span className="font-mono text-xs text-zinc-500">&lt;/&gt;</span>
-                <span>{tWorks.caseStudy.replace('</> ', '')}</span>
-              </>
-            ) : (
-              <>
-                <span>{tWorks.visitLive.replace(' ↗', '')}</span>
-                <span>↗</span>
-              </>
-            )}
-          </a>
-        </div>
+      <div className="flex flex-1 flex-col items-start p-6">
+        <p className="text-xs font-medium text-purple-200">{role}</p>
+        <h3 className="mt-2 text-xl font-semibold leading-tight">{title}</h3>
+        <p className="mt-3 mb-4 text-sm leading-relaxed text-zinc-300">{desc}</p>
+        {date && <small className="mb-3 text-zinc-400">{date}</small>}
+        {url && <a href={url} target={internal ? undefined : '_blank'} rel={internal ? undefined : 'noopener noreferrer'} aria-label={action + ' · ' + title} className="mt-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-purple-300/40 px-5 text-sm font-semibold text-purple-200 hover:bg-purple-200 hover:text-zinc-950">{action}</a>}
       </div>
-    </div>
+    </article>
   );
 }
-
-export default ProjectCard;
