@@ -114,8 +114,8 @@ function TaglineSection() {
           </a>
           <a
             id="cta-cv"
-            href="/BEYZANURACISU-ENG-RESUME-v7.pdf"
-            download="Beyzanur_Acisu_Resume.pdf"
+            href="/Beyzanur%20Acisu%20-%20Master%20CV.pdf"
+            download="Beyzanur_Acisu_Master_CV.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-white hover:bg-zinc-50 text-[#09090b] border border-zinc-300 hover:border-[#280970] px-6 py-3.5 rounded-2xl text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-md min-h-[44px] min-w-[44px]"

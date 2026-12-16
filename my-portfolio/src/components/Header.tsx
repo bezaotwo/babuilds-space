@@ -201,8 +201,8 @@ export function Header() {
                   <span>{t.contact}</span>
                 </a>
                 <a
-                  href="/BEYZANURACISU-ENG-RESUME-v7.pdf"
-                  download="Beyzanur_Acisu_Resume.pdf"
+                  href="/Beyzanur%20Acisu%20-%20Master%20CV.pdf"
+                  download="Beyzanur_Acisu_Master_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
