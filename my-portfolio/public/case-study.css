@@ -15,12 +15,248 @@ img { display: block; width: 100%; height: auto; border-radius: 1rem }
 figcaption { margin: .6rem 0 }
 footer { border-top: 1px solid #484751; padding-top: 1rem }
 
-.luma-study { background: radial-gradient(ellipse 58rem 23rem at 90% 0%, #352347, transparent), #15121b; color: #f8f5fa }
-.luma-study main { max-width: 68rem; width: calc(100% - 2.5rem) }
-.luma-study header { padding-block: clamp(1.8rem, 4vw, 3.4rem) }
-.luma-study header p:first-child, .luma-study a { color: #d6b6ff }
-.luma-study header h1 { margin: .1em 0; font-size: clamp(3.5rem, 9vw, 6rem) }
-.luma-study section h2 { margin-top: 0 }
+.luma-study {
+  background-color: #141019;
+  background-image:
+    radial-gradient(ellipse at 84% 14%, #352347, transparent 56%),
+    linear-gradient(#ffffff07 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff07 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+  background-repeat: no-repeat, repeat, repeat;
+  color: #f8f5fa;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.luma-study main { max-width: 64rem; width: calc(100% - 2.5rem); padding-top: 5.25rem }
+.luma-study main > header { padding: 0 0 2.25rem }
+.luma-study main > header p:first-child { color: #d6b6ff }
+.luma-study main a { color: #d6b6ff }
+.luma-study h1, .luma-study h2 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.luma-study main > header h1 { margin: .15em 0 .25em; font-size: clamp(2.75rem, 7vw, 4.5rem); line-height: 1.05 }
+.luma-study section h2 { margin-top: 0; font-size: clamp(1.5rem, 3.5vw, 2.15rem); line-height: 1.15 }
+.luma-study .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .375rem 1rem;
+  border-radius: 9999px;
+  font-size: .75rem;
+  font-weight: 500;
+  color: #d4d4d4;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  margin: 1.5rem 0 2rem;
+  transition: background-color .2s ease, color .2s ease;
+}
+.luma-study .back-link:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff }
+
+/* ─── Floating Pill Navbar (matching main portfolio) ─── */
+.site-nav-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  pointer-events: none;
+}
+.luma-study .site-header {
+  pointer-events: auto;
+  width: 100%;
+  height: 3.5rem;
+  background: rgba(30, 27, 36, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  transition: all .3s ease;
+}
+.luma-study .site-header-nav {
+  position: relative;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+  border-bottom: none;
+}
+.luma-study .site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 .25rem;
+  text-decoration: none;
+  transition: opacity .2s ease;
+}
+.luma-study .site-brand:hover { opacity: .85 }
+.luma-study .site-brand img {
+  height: 2rem;
+  width: auto;
+  border-radius: 0;
+  object-fit: contain;
+}
+.luma-study .site-nav-links { display: none; align-items: center; gap: .25rem }
+.luma-study .site-nav-links a {
+  color: #d4d4d8;
+  text-decoration: none;
+  padding: .375rem .875rem;
+  border-radius: 9999px;
+  font-size: .875rem;
+  font-weight: 500;
+  min-height: 38px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: lowercase;
+  transition: color .2s ease, background-color .2s ease;
+}
+.luma-study .site-nav-links a:hover { color: #ffffff; background: rgba(40, 9, 112, 0.4) }
+.luma-study .site-nav-right { display: none; align-items: center; gap: .5rem }
+.luma-study .lang-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  background: rgba(24, 24, 27, 0.8);
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.luma-study .lang-pill a {
+  padding: .25rem .75rem;
+  border-radius: 9999px;
+  font-size: .75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  text-decoration: none;
+  min-height: 32px;
+  min-width: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #a1a1aa;
+  transition: color .2s ease, background-color .2s ease;
+}
+.luma-study .lang-pill a:hover { color: #ffffff }
+.luma-study .lang-pill a.active { background: #280971; color: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) }
+.luma-study .nav-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  background: #280971;
+  color: #ffffff;
+  font-size: .75rem;
+  font-weight: 600;
+  padding: .375rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  text-decoration: none;
+  min-height: 36px;
+  min-width: 44px;
+  transition: background-color .2s ease;
+}
+.luma-study .nav-contact-btn:hover { background: #3b1299 }
+.luma-study .nav-mobile-controls { display: flex; align-items: center; gap: .5rem }
+.luma-study .lang-pill-sm a { padding: .2rem .6rem; min-height: 28px; min-width: 28px }
+.luma-study .nav-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .5rem;
+  border-radius: .75rem;
+  border: none;
+  background: transparent;
+  color: #d4d4d8;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+.luma-study .nav-menu-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.1) }
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100dvh;
+  width: 100vw;
+  background: rgba(9, 9, 11, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 5.5rem 1.5rem 1.5rem;
+}
+.mobile-drawer[hidden] { display: none }
+.mobile-drawer-label {
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: #71717a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: block;
+}
+.mobile-drawer-links { display: flex; flex-direction: column; gap: 1.25rem }
+.mobile-drawer-links a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: lowercase;
+  color: #ffffff;
+  text-decoration: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.mobile-drawer-links a:hover { color: #d8b4fe }
+.mobile-drawer-actions {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+.mobile-drawer-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  font-size: .875rem;
+  font-weight: 600;
+  padding: .75rem 1rem;
+  border-radius: 1rem;
+  text-decoration: none;
+  min-height: 44px;
+}
+.mobile-drawer-contact { background: #280971; color: #ffffff !important }
+.mobile-drawer-cv { background: rgba(255, 255, 255, 0.1); color: #e4e4e7 !important; border: 1px solid rgba(255, 255, 255, 0.15) }
+@media (min-width: 768px) {
+  .luma-study main { padding-top: 5.75rem }
+  .site-nav-wrap { padding: 0 1rem }
+  .luma-study .site-header {
+    margin-top: 1rem;
+    max-width: 56rem;
+    height: 3.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    padding: 0 1.25rem;
+  }
+  .luma-study .site-brand img { height: 2.15rem }
+  .luma-study .site-nav-links, .luma-study .site-nav-right { display: flex }
+  .luma-study .nav-mobile-controls, .mobile-drawer { display: none !important }
+}
 .study-panel { display: grid; grid-template-columns: 1fr; align-items: center; gap: 2.5rem; padding-block: 2.5rem; margin: 0; border-top: 1px solid #45374f }
 .study-panel figure { margin: 0; min-width: 0 }
 .screen-detail { background: #1b2035; width: 100%; max-width: 280px; margin: 0 auto; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 28px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55) }

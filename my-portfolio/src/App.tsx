@@ -177,31 +177,6 @@ function WorksSection() {
           {more.map(project => <ProjectCard key={project.title} project={project} />)}
         </div>
       </details>
-      <aside className="mt-10 rounded-3xl bg-[#191521] text-zinc-100 p-6 sm:p-8">
-        <h3 className="text-2xl font-semibold tracking-tight">
-          {lang === 'en' ? 'Designing an animated door' : 'Bir kapı animasyonu tasarlamak'}
-        </h3>
-        <p className="mt-3 max-w-3xl leading-relaxed">
-          {lang === 'en'
-            ? 'Before I write a prompt, I sketch a low-fidelity wireframe. Once the layout is on paper, I decide where motion would help someone use the page.'
-            : 'Yapay zekâya bir komut yazmadan önce sayfa düzenini kabaca çizerim. Taslağı görünce hangi noktada bir hareketin sayfayı kullanmayı kolaylaştıracağına karar veririm.'}
-        </p>
-        <div className="mt-5 grid gap-5 border-t border-purple-300/25 pt-5 sm:grid-cols-2">
-          <div>
-            <h4 className="font-semibold">{lang === 'en' ? 'The first attempt' : 'İlk deneme'}</h4>
-            <p className="mt-1 text-sm leading-relaxed">{lang === 'en'
-              ? 'For one website, I asked AI to animate a door. The first version moved differently from what I had pictured, so I looked into how other designers approached that effect.'
-              : 'Bir web sitesi için yapay zekâdan bir kapıyı hareketlendirmesini istedim. İlk denemede kapının hareketi hayal ettiğimden farklıydı. Ben de başka tasarımcıların bu efekti nasıl yaptığını araştırdım.'}</p>
-          </div>
-          <div>
-            <h4 className="font-semibold">{lang === 'en' ? 'Choosing the motion' : 'Hareket seçimi'}</h4>
-            <p className="mt-1 text-sm leading-relaxed">{lang === 'en'
-              ? 'I found a lightweight approach that was straightforward to implement. I wanted the door to move the way I intended while people could still get to what they came for.'
-              : 'Siteye az yük getiren, uygulaması kolay bir yöntem buldum. Kapının istediğim gibi hareket etmesi kadar, ziyaretçinin sayfada yapmak istediği işe rahatça devam edebilmesi de önemliydi.'}</p>
-          </div>
-        </div>
-      </aside>
-
     </section>
   );
 }

@@ -1,14 +1,121 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Luma · Beyzanur Acısu</title><link rel="icon" type="image/webp" href="/BA-small-PURPLE-LOGO-v2.webp"><link rel="apple-touch-icon" href="/BA-small-PURPLE-LOGO-v2.webp"><link rel="stylesheet" href="/case-study.css"></head><body class="luma-study"><main>
-<nav><a href="/#works">← Selected work</a><a lang="tr" href="/luma-tr.html">Türkçe</a></nav>
-<header><p>App design and development · React / TypeScript · PWA</p><h1>Luma</h1><p>I designed and built Luma for people taking a break from contact after a breakup. The hard moment is often small: you reach for your phone because you want to send a message.</p></header>
-<section class="study-panel">
-  <div><h2>Arriving for the first time</h2><p>The welcome screen offers one prominent action, Continue. The language switch and Skip sit at the top. A visitor can read the introduction in their language or go straight into the app.</p><a class="screen-link" href="/luma-welcome-mobile.webp" target="_blank" rel="noopener noreferrer">View full welcome screen ↗</a></div>
-  <figure><div class="screen-detail"><img src="/luma-welcome-mobile.webp" alt="Welcome screen detail showing Luma’s introduction and Continue button"></div><figcaption>The gold Continue button anchors the introduction. Skip stays within reach.</figcaption></figure>
-</section>
-<section class="study-panel">
-  <div><h2>A next step on day one</h2><p>The timer gives the day context. Directly below it, “Zorlanıyorum” (“I’m struggling”) offers a breathing break. Someone who wants to write can reach Letters in the bottom navigation and put the message into words without sending it.</p><a class="screen-link" href="/luma-dashboard-mobile.webp" target="_blank" rel="noopener noreferrer">View full dashboard ↗</a></div>
-  <figure><div class="screen-detail"><img src="/luma-dashboard-mobile.webp" alt="First-day timer and the I’m struggling action"></div><figcaption>The warm-colored action is visible on day one, before a long streak or a history of check-ins exists.</figcaption></figure>
-</section>
-<section><h2>What I would test next</h2><p>I would ask a first-time user, “You want to text someone and need a minute. What would you tap?” Their first tap would help me judge whether the breathing action is easy to recognize. A second task would check whether they can find the space for an unsent letter.</p></section>
-<footer><a href="/#works">← Selected work</a></footer></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luma · Beyzanur Acısu</title>
+  <link rel="icon" type="image/webp" href="/BA-small-PURPLE-LOGO-v2.webp">
+  <link rel="apple-touch-icon" href="/BA-small-PURPLE-LOGO-v2.webp">
+  <link rel="stylesheet" href="/case-study.css">
+</head>
+<body class="luma-study">
+  <div class="site-nav-wrap">
+    <header class="site-header">
+      <nav class="site-header-nav" aria-label="Main navigation">
+        <a href="/" class="site-brand" aria-label="BA builds - Beyzanur Home">
+          <img src="/BA-small-PURPLE-LOGO-v2.webp" alt="BA builds">
+        </a>
+        <div class="site-nav-links">
+          <a href="/#home">home</a>
+          <a href="/#works">works</a>
+          <a href="/#skills">skills</a>
+          <a href="/#experience">experience</a>
+        </div>
+        <div class="site-nav-right">
+          <div class="lang-pill">
+            <a href="/luma-en.html" class="active" aria-current="page">EN</a>
+            <a href="/luma-tr.html">TR</a>
+          </div>
+          <a href="/#contact" class="nav-contact-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>contact</span>
+          </a>
+        </div>
+        <div class="nav-mobile-controls">
+          <div class="lang-pill lang-pill-sm">
+            <a href="/luma-en.html" class="active" aria-current="page">EN</a>
+            <a href="/luma-tr.html">TR</a>
+          </div>
+          <button type="button" id="mobile-menu-toggle" class="nav-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg id="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <svg id="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <div>
+      <span class="mobile-drawer-label">navigation</span>
+      <div class="mobile-drawer-links">
+        <a href="/#home">home</a>
+        <a href="/#works">works</a>
+        <a href="/#skills">skills</a>
+        <a href="/#experience">experience</a>
+      </div>
+    </div>
+    <div class="mobile-drawer-actions">
+      <a href="/#contact" class="mobile-drawer-contact">contact</a>
+      <a href="/Beyzanur%20Acisu%20-%20Master%20CV.pdf" download="Beyzanur_Acisu_Master_CV.pdf" target="_blank" rel="noopener noreferrer" class="mobile-drawer-cv">request cv</a>
+    </div>
+  </div>
+
+  <main>
+    <a class="back-link" href="/#works">← selected work</a>
+    <header>
+      <p>App design and development · React / TypeScript · PWA</p>
+      <h1>Luma</h1>
+      <p>I designed and built Luma for people taking a break from contact after a breakup. The hard moment is often small: you reach for your phone because you want to send a message.</p>
+    </header>
+    <section class="study-panel">
+      <div>
+        <h2>Arriving for the first time</h2>
+        <p>The welcome screen offers one prominent action, Continue. The language switch and Skip sit at the top. A visitor can read the introduction in their language or go straight into the app.</p>
+        <a class="screen-link" href="/luma-welcome-mobile.webp" target="_blank" rel="noopener noreferrer">View full welcome screen ↗</a>
+      </div>
+      <figure>
+        <div class="screen-detail"><img src="/luma-welcome-mobile.webp" alt="Welcome screen detail showing Luma’s introduction and Continue button"></div>
+        <figcaption>The gold Continue button anchors the introduction. Skip stays within reach.</figcaption>
+      </figure>
+    </section>
+    <section class="study-panel">
+      <div>
+        <h2>A next step on day one</h2>
+        <p>The timer gives the day context. Directly below it, “Zorlanıyorum” (“I’m struggling”) offers a breathing break. Someone who wants to write can reach Letters in the bottom navigation and put the message into words without sending it.</p>
+        <a class="screen-link" href="/luma-dashboard-mobile.webp" target="_blank" rel="noopener noreferrer">View full dashboard ↗</a>
+      </div>
+      <figure>
+        <div class="screen-detail"><img src="/luma-dashboard-mobile.webp" alt="First-day timer and the I’m struggling action"></div>
+        <figcaption>The warm-colored action is visible on day one, before a long streak or a history of check-ins exists.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <h2>What I would test next</h2>
+      <p>I would ask a first-time user, “You want to text someone and need a minute. What would you tap?” Their first tap would help me judge whether the breathing action is easy to recognize. A second task would check whether they can find the space for an unsent letter.</p>
+    </section>
+    <footer><a href="/#works">← Selected work</a></footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-drawer');
+      var iconMenu = document.getElementById('icon-menu');
+      var iconClose = document.getElementById('icon-close');
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        drawer.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+        if (iconMenu) iconMenu.hidden = open;
+        if (iconClose) iconClose.hidden = !open;
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      btn.addEventListener('click', function () { setOpen(drawer.hidden); });
+      drawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setOpen(false); });
+      });
+    })();
+  </script>
+</body>
+</html>

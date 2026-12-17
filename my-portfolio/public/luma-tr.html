@@ -1,14 +1,121 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Luma · Beyzanur Acısu</title><link rel="icon" type="image/webp" href="/BA-small-PURPLE-LOGO-v2.webp"><link rel="apple-touch-icon" href="/BA-small-PURPLE-LOGO-v2.webp"><link rel="stylesheet" href="/case-study.css"></head><body class="luma-study"><main>
-<nav><a href="/#works">← Seçili projeler</a><a lang="en" href="/luma-en.html">English</a></nav>
-<header><p>Uygulama tasarımı ve geliştirme · React / TypeScript · PWA</p><h1>Luma</h1><p>Luma’yı ayrılık sonrası iletişime ara veren kişiler için tasarlayıp geliştirdim. Uygulamanın odaklandığı an çok tanıdık: Bir mesaj göndermek istiyor ve telefona uzanıyorsun.</p></header>
-<section class="study-panel">
-  <div><h2>İlk karşılaşma</h2><p>Karşılama ekranında en belirgin eylem “Devam et”. Dil seçimi ve “Atla” üstte yer alıyor. Böylece kullanıcı tanıtımı kendi dilinde okuyabiliyor ya da doğrudan uygulamaya geçebiliyor.</p><a class="screen-link" href="/luma-welcome-mobile.webp" target="_blank" rel="noopener noreferrer">Karşılama ekranının tamamını gör ↗</a></div>
-  <figure><div class="screen-detail"><img src="/luma-welcome-mobile.webp" alt="Luma’nın tanıtımı ve Devam et düğmesi"></div><figcaption>Altın renkli düğme ilerlemeyi kolaylaştırırken “Atla” seçeneği de erişilebilir kalıyor.</figcaption></figure>
-</section>
-<section class="study-panel">
-  <div><h2>İlk gün ne yapabilirim?</h2><p>Sayaç, iletişime ara vereli ne kadar zaman geçtiğini gösteriyor. Hemen altında “Zorlanıyorum” düğmesi kısa bir nefes molası sunuyor. Yazmak isteyen biri ise alt menüden Mektuplar’a geçip duygularını mesaj göndermeden ifade edebiliyor.</p><a class="screen-link" href="/luma-dashboard-mobile.webp" target="_blank" rel="noopener noreferrer">Ana ekranın tamamını gör ↗</a></div>
-  <figure><div class="screen-detail"><img src="/luma-dashboard-mobile.webp" alt="İlk gün sayacı ve Zorlanıyorum düğmesi"></div><figcaption>Sıcak renkli düğme, henüz bir duygu kaydı geçmişi oluşmadan ilk günden görülebiliyor.</figcaption></figure>
-</section>
-<section><h2>Bir sonraki test</h2><p>Uygulamayı ilk kez kullanan birine “Mesaj yazmak üzeresin ve biraz sakinleşmek istiyorsun. Nereye dokunursun?” diye sorardım. İlk dokunuş, nefes molasının ne kadar kolay fark edildiğini gösterirdi. İkinci görevde ise gönderilmeyecek bir mektubu nerede yazacağını bulmasını isterdim.</p></section>
-<footer><a href="/#works">← Seçili projeler</a></footer></main></body></html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luma · Beyzanur Acısu</title>
+  <link rel="icon" type="image/webp" href="/BA-small-PURPLE-LOGO-v2.webp">
+  <link rel="apple-touch-icon" href="/BA-small-PURPLE-LOGO-v2.webp">
+  <link rel="stylesheet" href="/case-study.css">
+</head>
+<body class="luma-study">
+  <div class="site-nav-wrap">
+    <header class="site-header">
+      <nav class="site-header-nav" aria-label="Ana gezinme">
+        <a href="/" class="site-brand" aria-label="BA builds - Beyzanur Ana Sayfa">
+          <img src="/BA-small-PURPLE-LOGO-v2.webp" alt="BA builds">
+        </a>
+        <div class="site-nav-links">
+          <a href="/#home">ana sayfa</a>
+          <a href="/#works">projeler</a>
+          <a href="/#skills">yetenekler</a>
+          <a href="/#experience">deneyim</a>
+        </div>
+        <div class="site-nav-right">
+          <div class="lang-pill">
+            <a href="/luma-en.html">EN</a>
+            <a href="/luma-tr.html" class="active" aria-current="page">TR</a>
+          </div>
+          <a href="/#contact" class="nav-contact-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>iletişim</span>
+          </a>
+        </div>
+        <div class="nav-mobile-controls">
+          <div class="lang-pill lang-pill-sm">
+            <a href="/luma-en.html">EN</a>
+            <a href="/luma-tr.html" class="active" aria-current="page">TR</a>
+          </div>
+          <button type="button" id="mobile-menu-toggle" class="nav-menu-btn" aria-label="Gezinme menüsünü aç/kapat" aria-expanded="false">
+            <svg id="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <svg id="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <div>
+      <span class="mobile-drawer-label">gezinme</span>
+      <div class="mobile-drawer-links">
+        <a href="/#home">ana sayfa</a>
+        <a href="/#works">projeler</a>
+        <a href="/#skills">yetenekler</a>
+        <a href="/#experience">deneyim</a>
+      </div>
+    </div>
+    <div class="mobile-drawer-actions">
+      <a href="/#contact" class="mobile-drawer-contact">iletişim</a>
+      <a href="/Beyzanur%20Acisu%20-%20Master%20CV.pdf" download="Beyzanur_Acisu_Master_CV.pdf" target="_blank" rel="noopener noreferrer" class="mobile-drawer-cv">özgeçmiş iste</a>
+    </div>
+  </div>
+
+  <main>
+    <a class="back-link" href="/#works">← seçili projeler</a>
+    <header>
+      <p>Uygulama tasarımı ve geliştirme · React / TypeScript · PWA</p>
+      <h1>Luma</h1>
+      <p>Luma’yı ayrılık sonrası iletişime ara veren kişiler için tasarlayıp geliştirdim. Uygulamanın odaklandığı an çok tanıdık: Bir mesaj göndermek istiyor ve telefona uzanıyorsun.</p>
+    </header>
+    <section class="study-panel">
+      <div>
+        <h2>İlk karşılaşma</h2>
+        <p>Karşılama ekranında en belirgin eylem “Devam et”. Dil seçimi ve “Atla” üstte yer alıyor. Böylece kullanıcı tanıtımı kendi dilinde okuyabiliyor ya da doğrudan uygulamaya geçebiliyor.</p>
+        <a class="screen-link" href="/luma-welcome-mobile.webp" target="_blank" rel="noopener noreferrer">Karşılama ekranının tamamını gör ↗</a>
+      </div>
+      <figure>
+        <div class="screen-detail"><img src="/luma-welcome-mobile.webp" alt="Luma’nın tanıtımı ve Devam et düğmesi"></div>
+        <figcaption>Altın renkli düğme ilerlemeyi kolaylaştırırken “Atla” seçeneği de erişilebilir kalıyor.</figcaption>
+      </figure>
+    </section>
+    <section class="study-panel">
+      <div>
+        <h2>İlk gün ne yapabilirim?</h2>
+        <p>Sayaç, iletişime ara vereli ne kadar zaman geçtiğini gösteriyor. Hemen altında “Zorlanıyorum” düğmesi kısa bir nefes molası sunuyor. Yazmak isteyen biri ise alt menüden Mektuplar’a geçip duygularını mesaj göndermeden ifade edebiliyor.</p>
+        <a class="screen-link" href="/luma-dashboard-mobile.webp" target="_blank" rel="noopener noreferrer">Ana ekranın tamamını gör ↗</a>
+      </div>
+      <figure>
+        <div class="screen-detail"><img src="/luma-dashboard-mobile.webp" alt="İlk gün sayacı ve Zorlanıyorum düğmesi"></div>
+        <figcaption>Sıcak renkli düğme, henüz bir duygu kaydı geçmişi oluşmadan ilk günden görülebiliyor.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <h2>Bir sonraki test</h2>
+      <p>Uygulamayı ilk kez kullanan birine “Mesaj yazmak üzeresin ve biraz sakinleşmek istiyorsun. Nereye dokunursun?” diye sorardım. İlk dokunuş, nefes molasının ne kadar kolay fark edildiğini gösterirdi. İkinci görevde ise gönderilmeyecek bir mektubu nerede yazacağını bulmasını isterdim.</p>
+    </section>
+    <footer><a href="/#works">← Seçili projeler</a></footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-drawer');
+      var iconMenu = document.getElementById('icon-menu');
+      var iconClose = document.getElementById('icon-close');
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        drawer.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+        if (iconMenu) iconMenu.hidden = open;
+        if (iconClose) iconClose.hidden = !open;
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      btn.addEventListener('click', function () { setOpen(drawer.hidden); });
+      drawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setOpen(false); });
+      });
+    })();
+  </script>
+</body>
+</html>
